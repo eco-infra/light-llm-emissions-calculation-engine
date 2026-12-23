@@ -2,12 +2,12 @@ name: Publish to npm
 
 on:
   push:
-    tags:
-      - "v*"
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 jobs:
@@ -39,7 +39,32 @@ jobs:
           npm run build
           npm test
 
+      - name: Check if version is already published on npm
+        id: check_npm
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if npm view "@eco-infra/light-llm-emissions-calculation-engine@${VERSION}" version >/dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "Version $VERSION is already published on npm."
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            echo "Version $VERSION is not yet published on npm."
+          fi
+
       - name: Publish package to npm
+        if: steps.check_npm.outputs.published == 'false'
         run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Tag release
+        if: steps.check_npm.outputs.published == 'false'
+        run: |
+          TAG="v${{ steps.check_npm.outputs.version }}"
+          if ! git rev-parse "$TAG" >/dev/null 2>&1; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git tag "$TAG"
+            git push origin "$TAG"
+          fi
