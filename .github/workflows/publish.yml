@@ -44,37 +44,36 @@ jobs:
           npm run build
           npm test
 
-      - name: Check if version is already published on npm
-        id: check_npm
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          if npm view "@eco-infra/light-llm-emissions-calculation-engine@${VERSION}" version >/dev/null 2>&1; then
-            echo "published=true" >> "$GITHUB_OUTPUT"
-            echo "Version $VERSION is already published on npm."
-          else
-            echo "published=false" >> "$GITHUB_OUTPUT"
-            echo "Version $VERSION is not yet published on npm."
-          fi
-
-      - name: Publish package to npmjs.org
-        if: steps.check_npm.outputs.published == 'false'
-        run: npm publish --provenance --access public
+      - name: Publish to npmjs.org if not yet published
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          PKG_NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "${PKG_NAME}@${VERSION}" version >/dev/null 2>&1; then
+            echo "${PKG_NAME}@${VERSION} is already published on npmjs.org."
+          else
+            npm publish --provenance --access public
+          fi
 
-      - name: Publish package to GitHub Packages
-        if: steps.check_npm.outputs.published == 'false'
-        run: npm publish --registry https://npm.pkg.github.com
+      - name: Publish to GitHub Packages if not yet published
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PKG_NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "${PKG_NAME}@${VERSION}" version --registry https://npm.pkg.github.com --//npm.pkg.github.com/:_authToken="$GITHUB_TOKEN" >/dev/null 2>&1; then
+            echo "${PKG_NAME}@${VERSION} is already published on GitHub Packages."
+          else
+            npm publish --registry https://npm.pkg.github.com --//npm.pkg.github.com/:_authToken="$GITHUB_TOKEN"
+          fi
 
       - name: Tag and create GitHub Release
-        if: steps.check_npm.outputs.published == 'false'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v${{ steps.check_npm.outputs.version }}"
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v${VERSION}"
           if ! git rev-parse "$TAG" >/dev/null 2>&1; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
