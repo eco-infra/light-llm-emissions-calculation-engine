@@ -63,10 +63,10 @@ Total aliases: **18**
 
 | Family | Input (Wh / 1k) | Output (Wh / 1k) | Boundary | Evidence | Confidence | Source | License | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `small` | 0.012 | 0.06 | facility | proxy | low | [Green Software Foundation — SCI for AI (Small-tier representative)](https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py) | MIT | Representative fallback for lightweight and small models. |
-| `mid` | 0.05 | 0.3 | facility | proxy | low | [Green Software Foundation — SCI for AI (Mid-tier representative)](https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py) | MIT | Representative fallback for medium-sized general-purpose models. |
-| `frontier` | 0.22 | 1.3 | facility | proxy | low | [Green Software Foundation — SCI for AI (Frontier-tier representative)](https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py) | MIT | Representative fallback for frontier models. |
-| `unknown` | 0.08 | 0.5 | facility | proxy | very-low | [Green Software Foundation — SCI for AI (_FALLBACK)](https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py) | MIT | Generic fallback sized between mid-tier and frontier to avoid under-reporting. |
+| `small` | 0.01 | 0.055 | facility | proxy | low | [Green Software Foundation — SCI for AI (Small-tier median)](https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py) | MIT | Median of 5 small-tier models in data/models.json. |
+| `mid` | 0.05 | 0.3 | facility | proxy | low | [Green Software Foundation — SCI for AI (Mid-tier median)](https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py) | MIT | Median of 5 mid-tier models in data/models.json. |
+| `frontier` | 0.25 | 1.5 | facility | proxy | low | [Green Software Foundation — SCI for AI (Frontier-tier median)](https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py) | MIT | Median of 7 frontier-tier models in data/models.json. |
+| `unknown` | 0.05 | 0.3 | facility | proxy | very-low | [Green Software Foundation — SCI for AI (All-models median fallback)](https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py) | MIT | Median across all 17 verified models in data/models.json. |
 
 ## 3. Electricity Carbon Intensity (`data/carbon-intensity.json` — v0.1.0)
 
@@ -75,7 +75,10 @@ Total aliases: **18**
 | `world-average` | 0.475 | location-based | 2024 | Green Software Foundation — SCI for AI (IEA global average) | Default global fallback when deployment region is unknown. |
 | `asia-south1` | 0.708 | location-based | 2024 | Green Software Foundation — SCI for AI (Mumbai) | — |
 | `asia-southeast1` | 0.408 | location-based | 2024 | Green Software Foundation — SCI for AI (Singapore) | — |
+| `BE` | 0.167 | location-based | 2024 | Green Software Foundation — SCI for AI (Belgium) | — |
 | `europe-north1` | 0.058 | location-based | 2024 | Green Software Foundation — SCI for AI (Finland) | — |
 | `europe-west1` | 0.167 | location-based | 2024 | Green Software Foundation — SCI for AI (Belgium) | — |
+| `FI` | 0.058 | location-based | 2024 | Green Software Foundation — SCI for AI (Finland) | — |
+| `SG` | 0.408 | location-based | 2024 | Green Software Foundation — SCI for AI (Singapore) | — |
 | `us-central1` | 0.413 | location-based | 2024 | Green Software Foundation — SCI for AI (Google Cloud Iowa) | — |
 | `us-west1` | 0.078 | location-based | 2024 | Green Software Foundation — SCI for AI (Google Cloud Oregon) | — |

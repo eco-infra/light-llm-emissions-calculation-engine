@@ -4,13 +4,22 @@
     "small": {
       "family": "small",
       "energyFactors": {
-        "inputWhPer1000Tokens": 0.012,
-        "outputWhPer1000Tokens": 0.06
+        "inputWhPer1000Tokens": 0.01,
+        "outputWhPer1000Tokens": 0.055
       },
       "evidenceType": "proxy",
       "confidence": "low",
+      "sampleSize": 5,
+      "membership": [
+        "anthropic/claude-haiku-4-5",
+        "google/gemini-2.0-flash",
+        "google/gemini-2.5-flash-lite",
+        "openai/gpt-4o-mini",
+        "openai/gpt-5.4-nano"
+      ],
+      "derivationDate": "2026-12-23",
       "source": {
-        "name": "Green Software Foundation — SCI for AI (Small-tier representative)",
+        "name": "Green Software Foundation — SCI for AI (Small-tier median)",
         "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
         "publishedDate": "2026-04-01",
         "accessedDate": "2026-12-23",
@@ -18,7 +27,7 @@
         "license": "MIT"
       },
       "energyBoundary": "facility",
-      "notes": "Representative fallback for lightweight and small models."
+      "notes": "Median of 5 small-tier models in data/models.json."
     },
     "mid": {
       "family": "mid",
@@ -28,8 +37,17 @@
       },
       "evidenceType": "proxy",
       "confidence": "low",
+      "sampleSize": 5,
+      "membership": [
+        "anthropic/claude-sonnet-4-6",
+        "google/gemini-2.5-flash",
+        "google/gemini-3-flash-preview",
+        "openai/gpt-4o",
+        "openai/gpt-5.4-mini"
+      ],
+      "derivationDate": "2026-12-23",
       "source": {
-        "name": "Green Software Foundation — SCI for AI (Mid-tier representative)",
+        "name": "Green Software Foundation — SCI for AI (Mid-tier median)",
         "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
         "publishedDate": "2026-04-01",
         "accessedDate": "2026-12-23",
@@ -37,18 +55,29 @@
         "license": "MIT"
       },
       "energyBoundary": "facility",
-      "notes": "Representative fallback for medium-sized general-purpose models."
+      "notes": "Median of 5 mid-tier models in data/models.json."
     },
     "frontier": {
       "family": "frontier",
       "energyFactors": {
-        "inputWhPer1000Tokens": 0.22,
-        "outputWhPer1000Tokens": 1.3
+        "inputWhPer1000Tokens": 0.25,
+        "outputWhPer1000Tokens": 1.5
       },
       "evidenceType": "proxy",
       "confidence": "low",
+      "sampleSize": 7,
+      "membership": [
+        "anthropic/claude-opus-4-6",
+        "anthropic/claude-opus-4-7",
+        "google/gemini-2.5-pro",
+        "google/gemini-3.1-pro-preview",
+        "openai/gpt-5.4",
+        "openai/gpt-5.5",
+        "openai/gpt-5.5-pro"
+      ],
+      "derivationDate": "2026-12-23",
       "source": {
-        "name": "Green Software Foundation — SCI for AI (Frontier-tier representative)",
+        "name": "Green Software Foundation — SCI for AI (Frontier-tier median)",
         "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
         "publishedDate": "2026-04-01",
         "accessedDate": "2026-12-23",
@@ -56,18 +85,20 @@
         "license": "MIT"
       },
       "energyBoundary": "facility",
-      "notes": "Representative fallback for frontier models."
+      "notes": "Median of 7 frontier-tier models in data/models.json."
     },
     "unknown": {
       "family": "unknown",
       "energyFactors": {
-        "inputWhPer1000Tokens": 0.08,
-        "outputWhPer1000Tokens": 0.5
+        "inputWhPer1000Tokens": 0.05,
+        "outputWhPer1000Tokens": 0.3
       },
       "evidenceType": "proxy",
       "confidence": "very-low",
+      "sampleSize": 17,
+      "derivationDate": "2026-12-23",
       "source": {
-        "name": "Green Software Foundation — SCI for AI (_FALLBACK)",
+        "name": "Green Software Foundation — SCI for AI (All-models median fallback)",
         "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
         "publishedDate": "2026-04-01",
         "accessedDate": "2026-12-23",
@@ -75,7 +106,7 @@
         "license": "MIT"
       },
       "energyBoundary": "facility",
-      "notes": "Generic fallback sized between mid-tier and frontier to avoid under-reporting."
+      "notes": "Median across all 17 verified models in data/models.json."
     }
   }
 }
