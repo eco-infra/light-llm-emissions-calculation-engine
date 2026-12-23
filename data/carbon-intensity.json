@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0-draft",
+  "regions": {
+    "world-average": {
+      "region": "world-average",
+      "kgCO2ePerKWh": 0.475,
+      "source": "IEA / GSF reference implementation (draft baseline)",
+      "year": null,
+      "methodology": "location-based",
+      "notes": "Illustrative global fallback from spec Section 3.3. Validate source and reference year in Phase 2."
+    }
+  }
+}
