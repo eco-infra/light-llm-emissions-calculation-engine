@@ -10,11 +10,28 @@ export type MatchType = "exact" | "alias" | "family" | "unknown"
 
 export type CarbonIntensityMethodology = "location-based" | "market-based"
 
+export interface UncertaintyWhRange {
+  lowerWhPer1000Tokens: number
+  centralWhPer1000Tokens: number
+  upperWhPer1000Tokens: number
+}
+
 export interface EnergyFactors {
   /** Estimated energy consumed per 1,000 input tokens in Watt-hours. */
   inputWhPer1000Tokens: number
   /** Estimated energy consumed per 1,000 output tokens in Watt-hours. */
   outputWhPer1000Tokens: number
+  /** Optional source-provided uncertainty ranges (never fabricated when absent). */
+  uncertainty?: {
+    input: UncertaintyWhRange
+    output: UncertaintyWhRange
+  }
+}
+
+export interface ConfidenceBounds {
+  lower: number
+  central: number
+  upper: number
 }
 
 export interface FactorSourceMetadata {
@@ -57,6 +74,12 @@ export interface ModelFamilyEntry {
   confidence: ConfidenceLevel
   source: FactorSourceMetadata
   energyBoundary: EnergyBoundary
+  /** Number of verified models used to derive this family's median factor. */
+  sampleSize?: number
+  /** Canonical model IDs included in the derivation sample. */
+  membership?: string[]
+  /** ISO date (YYYY-MM-DD) when the family median was derived. */
+  derivationDate?: string
   notes?: string
 }
 
@@ -95,11 +118,17 @@ export interface ResolvedModelProfile {
 export interface EmissionsEstimateInput {
   /** Model identifier (canonical, alias, or provider-specific). */
   model: string
-  /** Number of input (prefill) tokens. Must be a non-negative finite integer. */
+  /**
+   * Number of active input (prefill) tokens. Must be a non-negative finite integer.
+   * Cached input tokens must be excluded by the caller/adapter before calling `estimateEmissions`.
+   */
   inputTokens: number
-  /** Number of output (decode) tokens. Must be a non-negative finite integer. */
+  /**
+   * Number of output (decode) tokens. Must be a non-negative finite integer.
+   * Reasoning/thinking tokens must be merged into `outputTokens` by the caller; do not double-count.
+   */
   outputTokens: number
-  /** Optional geographical electricity grid region key (defaults to "world-average"). */
+  /** Optional ISO 3166-1 alpha-2 or registry grid region key (defaults to "world-average"). */
   region?: string
   /** Optional unique inference call identifier for deduplication during aggregation. */
   callId?: string
@@ -121,6 +150,12 @@ export interface EmissionsEstimateResult {
   emissions: {
     estimatedKgCO2e: number
     estimatedGramsCO2e: number
+  }
+  /** Present only when the underlying factor source provides uncertainty bounds. */
+  confidenceInterval?: {
+    energyWh: ConfidenceBounds
+    emissionsKgCO2e: ConfidenceBounds
+    emissionsGramsCO2e: ConfidenceBounds
   }
   carbonIntensity: {
     region: string
@@ -145,12 +180,18 @@ export interface EmissionsEstimateResult {
     factorSourceUrl: string
     factorVersion: string
     registryVersion: string
+    uncertaintyStatus: "provided" | "no_uncertainty_provided"
   }
 }
 
 export interface SessionAggregateResult {
   callCount: number
-  deduplicatedCallIds: string[]
+  deduplication: {
+    duplicatesSkipped: number
+    missingCallIdSkipped: number
+    callIdsProcessed: string[]
+  }
+  warnings: string[]
   tokens: {
     input: number
     output: number
@@ -162,6 +203,21 @@ export interface SessionAggregateResult {
   emissions: {
     estimatedKgCO2e: number
     estimatedGramsCO2e: number
+  }
+  confidenceInterval?: {
+    energyWh: ConfidenceBounds
+    emissionsKgCO2e: ConfidenceBounds
+    emissionsGramsCO2e: ConfidenceBounds
+  }
+  modelResolution: {
+    confidence: ConfidenceLevel | null
+    energyBoundary: EnergyBoundary | null
+  }
+  provenance: {
+    sources: string[]
+    boundaries: EnergyBoundary[]
+    confidenceMixed: boolean
+    notes?: string
   }
 }
 

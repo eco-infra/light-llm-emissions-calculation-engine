@@ -19,7 +19,8 @@ export interface EmissionsResult {
 
 /**
  * @deprecated Use `estimateEmissions` for token-based LLM inference estimation.
- * Low-level energy x grid-intensity helper retained for v0.1.0 compatibility.
+ * @replacedBy estimateEmissions
+ * Low-level energy x grid-intensity helper retained for v0.1.0 migration compatibility.
  */
 export function calculateEmissions(input: EmissionsInput): EmissionsResult {
   return {

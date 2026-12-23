@@ -32,6 +32,13 @@ const session = aggregateEmissions([call1])
 console.log(session.emissions.estimatedKgCO2e)
 ```
 
+### Token & Boundary Contract
+
+- **Cached input tokens:** Exclude cached input tokens before passing `inputTokens` to `estimateEmissions`.
+- **Reasoning / thinking tokens:** Merge reasoning/thinking tokens into `outputTokens` before calling `estimateEmissions` (never double-count).
+- **Energy boundaries:** Each factor records its native `energyBoundary` (`accelerator`, `server`, or `facility`). The engine does not auto-apply PUE adjustments.
+- **Migration:** `estimateEmissions` is the recommended V1 API. The v0.1.0 `calculateEmissions` helper is retained as `@deprecated` for migration convenience only and is scheduled for removal in a future major version.
+
 ## Development
 
 ```bash

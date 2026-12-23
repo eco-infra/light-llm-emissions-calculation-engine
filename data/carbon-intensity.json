@@ -50,6 +50,27 @@
       "source": "Green Software Foundation — SCI for AI (Singapore)",
       "year": 2024,
       "methodology": "location-based"
+    },
+    "BE": {
+      "region": "BE",
+      "kgCO2ePerKWh": 0.167,
+      "source": "Green Software Foundation — SCI for AI (Belgium)",
+      "year": 2024,
+      "methodology": "location-based"
+    },
+    "FI": {
+      "region": "FI",
+      "kgCO2ePerKWh": 0.058,
+      "source": "Green Software Foundation — SCI for AI (Finland)",
+      "year": 2024,
+      "methodology": "location-based"
+    },
+    "SG": {
+      "region": "SG",
+      "kgCO2ePerKWh": 0.408,
+      "source": "Green Software Foundation — SCI for AI (Singapore)",
+      "year": 2024,
+      "methodology": "location-based"
     }
   }
 }

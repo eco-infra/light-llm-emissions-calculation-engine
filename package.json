@@ -15,6 +15,7 @@
   "files": [
     "dist",
     "data",
+    "metadata",
     "DATA.md",
     "README.md",
     "LICENSE"
