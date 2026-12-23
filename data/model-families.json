@@ -1,4 +1,81 @@
 {
-  "version": "0.1.0-draft",
-  "families": {}
+  "version": "0.1.0",
+  "families": {
+    "small": {
+      "family": "small",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.012,
+        "outputWhPer1000Tokens": 0.06
+      },
+      "evidenceType": "proxy",
+      "confidence": "low",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI (Small-tier representative)",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Representative fallback for lightweight and small models."
+    },
+    "mid": {
+      "family": "mid",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.05,
+        "outputWhPer1000Tokens": 0.3
+      },
+      "evidenceType": "proxy",
+      "confidence": "low",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI (Mid-tier representative)",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Representative fallback for medium-sized general-purpose models."
+    },
+    "frontier": {
+      "family": "frontier",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.22,
+        "outputWhPer1000Tokens": 1.3
+      },
+      "evidenceType": "proxy",
+      "confidence": "low",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI (Frontier-tier representative)",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Representative fallback for frontier models."
+    },
+    "unknown": {
+      "family": "unknown",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.08,
+        "outputWhPer1000Tokens": 0.5
+      },
+      "evidenceType": "proxy",
+      "confidence": "very-low",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI (_FALLBACK)",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Generic fallback sized between mid-tier and frontier to avoid under-reporting."
+    }
+  }
 }

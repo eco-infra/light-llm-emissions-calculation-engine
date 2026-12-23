@@ -1,13 +1,55 @@
 {
-  "version": "0.1.0-draft",
+  "version": "0.1.0",
   "regions": {
     "world-average": {
       "region": "world-average",
       "kgCO2ePerKWh": 0.475,
-      "source": "IEA / GSF reference implementation (draft baseline)",
-      "year": null,
+      "source": "Green Software Foundation — SCI for AI (IEA global average)",
+      "year": 2024,
       "methodology": "location-based",
-      "notes": "Illustrative global fallback from spec Section 3.3. Validate source and reference year in Phase 2."
+      "notes": "Default global fallback when deployment region is unknown."
+    },
+    "us-central1": {
+      "region": "us-central1",
+      "kgCO2ePerKWh": 0.413,
+      "source": "Green Software Foundation — SCI for AI (Google Cloud Iowa)",
+      "year": 2024,
+      "methodology": "location-based"
+    },
+    "us-west1": {
+      "region": "us-west1",
+      "kgCO2ePerKWh": 0.078,
+      "source": "Green Software Foundation — SCI for AI (Google Cloud Oregon)",
+      "year": 2024,
+      "methodology": "location-based"
+    },
+    "europe-west1": {
+      "region": "europe-west1",
+      "kgCO2ePerKWh": 0.167,
+      "source": "Green Software Foundation — SCI for AI (Belgium)",
+      "year": 2024,
+      "methodology": "location-based"
+    },
+    "europe-north1": {
+      "region": "europe-north1",
+      "kgCO2ePerKWh": 0.058,
+      "source": "Green Software Foundation — SCI for AI (Finland)",
+      "year": 2024,
+      "methodology": "location-based"
+    },
+    "asia-south1": {
+      "region": "asia-south1",
+      "kgCO2ePerKWh": 0.708,
+      "source": "Green Software Foundation — SCI for AI (Mumbai)",
+      "year": 2024,
+      "methodology": "location-based"
+    },
+    "asia-southeast1": {
+      "region": "asia-southeast1",
+      "kgCO2ePerKWh": 0.408,
+      "source": "Green Software Foundation — SCI for AI (Singapore)",
+      "year": 2024,
+      "methodology": "location-based"
     }
   }
 }

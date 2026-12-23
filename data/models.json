@@ -1,5 +1,382 @@
 {
-  "version": "0.1.0-draft",
-  "models": {},
-  "aliases": {}
+  "version": "0.1.0",
+  "models": {
+    "openai/gpt-4o-mini": {
+      "modelId": "openai/gpt-4o-mini",
+      "provider": "openai",
+      "family": "small",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.012,
+        "outputWhPer1000Tokens": 0.059
+      },
+      "evidenceType": "estimated",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI (calibrated from EcoLogits 0.10)",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Calibrated from EcoLogits 0.10 measurement (3,716 in + 3,072 out = 0.226 Wh)."
+    },
+    "openai/gpt-4o": {
+      "modelId": "openai/gpt-4o",
+      "provider": "openai",
+      "family": "mid",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.045,
+        "outputWhPer1000Tokens": 0.3
+      },
+      "evidenceType": "estimated",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Mid-tier ~5x gpt-4o-mini calibrated value."
+    },
+    "openai/gpt-5.4-nano": {
+      "modelId": "openai/gpt-5.4-nano",
+      "provider": "openai",
+      "family": "small",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.01,
+        "outputWhPer1000Tokens": 0.055
+      },
+      "evidenceType": "estimated",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Nano-tier comparable to gpt-4o-mini."
+    },
+    "openai/gpt-5.4-mini": {
+      "modelId": "openai/gpt-5.4-mini",
+      "provider": "openai",
+      "family": "mid",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.05,
+        "outputWhPer1000Tokens": 0.3
+      },
+      "evidenceType": "estimated",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Mini flagship, ~5x mini-tier energy."
+    },
+    "openai/gpt-5.4": {
+      "modelId": "openai/gpt-5.4",
+      "provider": "openai",
+      "family": "frontier",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.18,
+        "outputWhPer1000Tokens": 1.1
+      },
+      "evidenceType": "estimated",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Flagship class."
+    },
+    "openai/gpt-5.5": {
+      "modelId": "openai/gpt-5.5",
+      "provider": "openai",
+      "family": "frontier",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.25,
+        "outputWhPer1000Tokens": 1.5
+      },
+      "evidenceType": "estimated",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Flagship class (Apr 2026)."
+    },
+    "openai/gpt-5.5-pro": {
+      "modelId": "openai/gpt-5.5-pro",
+      "provider": "openai",
+      "family": "frontier",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.5,
+        "outputWhPer1000Tokens": 3.0
+      },
+      "evidenceType": "estimated",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Pro reasoning variant."
+    },
+    "anthropic/claude-haiku-4-5": {
+      "modelId": "anthropic/claude-haiku-4-5",
+      "provider": "anthropic",
+      "family": "small",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.01,
+        "outputWhPer1000Tokens": 0.055
+      },
+      "evidenceType": "proxy",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Estimated from comparable-size open-weights benchmarks."
+    },
+    "anthropic/claude-sonnet-4-6": {
+      "modelId": "anthropic/claude-sonnet-4-6",
+      "provider": "anthropic",
+      "family": "mid",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.04,
+        "outputWhPer1000Tokens": 0.25
+      },
+      "evidenceType": "proxy",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Estimated from comparable-size open-weights benchmarks."
+    },
+    "anthropic/claude-opus-4-6": {
+      "modelId": "anthropic/claude-opus-4-6",
+      "provider": "anthropic",
+      "family": "frontier",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.22,
+        "outputWhPer1000Tokens": 1.3
+      },
+      "evidenceType": "estimated",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Flagship-class compute."
+    },
+    "anthropic/claude-opus-4-7": {
+      "modelId": "anthropic/claude-opus-4-7",
+      "provider": "anthropic",
+      "family": "frontier",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.25,
+        "outputWhPer1000Tokens": 1.5
+      },
+      "evidenceType": "estimated",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Flagship class (Apr 2026)."
+    },
+    "google/gemini-2.0-flash": {
+      "modelId": "google/gemini-2.0-flash",
+      "provider": "google",
+      "family": "small",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.012,
+        "outputWhPer1000Tokens": 0.06
+      },
+      "evidenceType": "estimated",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Mini-tier comparable to gpt-4o-mini."
+    },
+    "google/gemini-2.5-flash-lite": {
+      "modelId": "google/gemini-2.5-flash-lite",
+      "provider": "google",
+      "family": "small",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.01,
+        "outputWhPer1000Tokens": 0.055
+      },
+      "evidenceType": "estimated",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Lite tier comparable to nano-class models."
+    },
+    "google/gemini-2.5-flash": {
+      "modelId": "google/gemini-2.5-flash",
+      "provider": "google",
+      "family": "mid",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.05,
+        "outputWhPer1000Tokens": 0.3
+      },
+      "evidenceType": "estimated",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Mid-tier flash, similar profile to gpt-4o."
+    },
+    "google/gemini-2.5-pro": {
+      "modelId": "google/gemini-2.5-pro",
+      "provider": "google",
+      "family": "frontier",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.18,
+        "outputWhPer1000Tokens": 1.1
+      },
+      "evidenceType": "estimated",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Flagship-class reasoning."
+    },
+    "google/gemini-3-flash-preview": {
+      "modelId": "google/gemini-3-flash-preview",
+      "provider": "google",
+      "family": "mid",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.08,
+        "outputWhPer1000Tokens": 0.5
+      },
+      "evidenceType": "estimated",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Newer flash generation."
+    },
+    "google/gemini-3.1-pro-preview": {
+      "modelId": "google/gemini-3.1-pro-preview",
+      "provider": "google",
+      "family": "frontier",
+      "energyFactors": {
+        "inputWhPer1000Tokens": 0.25,
+        "outputWhPer1000Tokens": 1.5
+      },
+      "evidenceType": "estimated",
+      "confidence": "medium",
+      "source": {
+        "name": "Green Software Foundation — SCI for AI",
+        "url": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+        "publishedDate": "2026-04-01",
+        "accessedDate": "2026-12-23",
+        "factorVersion": "gsf-sci-for-ai-2026-04",
+        "license": "MIT"
+      },
+      "energyBoundary": "facility",
+      "notes": "Flagship reasoning model (Feb 2026)."
+    }
+  },
+  "aliases": {
+    "gpt-4o-mini": "openai/gpt-4o-mini",
+    "OpenAI GPT-4o Mini": "openai/gpt-4o-mini",
+    "gpt-4o": "openai/gpt-4o",
+    "gpt-5.4-nano": "openai/gpt-5.4-nano",
+    "gpt-5.4-mini": "openai/gpt-5.4-mini",
+    "gpt-5.4": "openai/gpt-5.4",
+    "gpt-5.5": "openai/gpt-5.5",
+    "gpt-5.5-pro": "openai/gpt-5.5-pro",
+    "claude-haiku-4-5": "anthropic/claude-haiku-4-5",
+    "claude-sonnet-4-6": "anthropic/claude-sonnet-4-6",
+    "claude-opus-4-6": "anthropic/claude-opus-4-6",
+    "claude-opus-4-7": "anthropic/claude-opus-4-7",
+    "gemini-2.0-flash": "google/gemini-2.0-flash",
+    "gemini-2.5-flash-lite": "google/gemini-2.5-flash-lite",
+    "gemini-2.5-flash": "google/gemini-2.5-flash",
+    "gemini-2.5-pro": "google/gemini-2.5-pro",
+    "gemini-3-flash-preview": "google/gemini-3-flash-preview",
+    "gemini-3.1-pro-preview": "google/gemini-3.1-pro-preview"
+  }
 }

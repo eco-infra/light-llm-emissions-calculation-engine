@@ -1,6 +1,6 @@
 # @eco-infra/light-llm-emissions-calculation-engine
 
-Lightweight LLM emissions calculation engine for the Eco Infra ecosystem.
+Lightweight, offline-first TypeScript library for estimating operational carbon emissions of LLM inference from token usage.
 
 ## Install
 
@@ -11,18 +11,32 @@ npm install @eco-infra/light-llm-emissions-calculation-engine
 ## Usage
 
 ```ts
-import { calculateEmissions } from "@eco-infra/light-llm-emissions-calculation-engine"
+import {
+  aggregateEmissions,
+  estimateEmissions,
+} from "@eco-infra/light-llm-emissions-calculation-engine"
 
-const { kgCo2e } = calculateEmissions({
-  energyKwh: 2,
-  gridIntensityGramsPerKwh: 250,
+const call1 = estimateEmissions({
+  model: "openai/gpt-4o-mini",
+  inputTokens: 6218,
+  outputTokens: 1200,
+  region: "europe-north1", // optional, defaults to "world-average"
+  callId: "call-1",        // optional, used for session deduplication
 })
+
+console.log(call1.energy.estimatedWh)
+console.log(call1.emissions.estimatedGramsCO2e)
+console.log(call1.modelResolution) // { canonicalModelId, family, matchType, confidence, energyBoundary }
+
+const session = aggregateEmissions([call1])
+console.log(session.emissions.estimatedKgCO2e)
 ```
 
 ## Development
 
 ```bash
 npm install
+npm run typecheck
 npm run build
 npm test
 ```
@@ -36,4 +50,4 @@ npm login
 npm publish
 ```
 
-`prepublishOnly` runs the build and test suite before publishing, and `files` limits the tarball to `dist/`, `README.md`, and `LICENSE`.
+`prepublishOnly` runs the build and test suite before publishing, and `files` includes `dist/`, `data/`, `README.md`, and `LICENSE`.
