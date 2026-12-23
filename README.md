@@ -50,11 +50,16 @@ npm test
 
 ## Publishing
 
-The package is scoped to the `eco-infra` npm org and published publicly:
+The package is scoped to the `eco-infra` npm org and published publicly via GitHub Actions (`.github/workflows/publish.yml`):
+
+1. Ensure the `NPM_TOKEN` repository secret is configured with publish access to `@eco-infra`.
+2. Bump `version` in `package.json` and push a matching `v*` tag (e.g. `v0.2.0`) or trigger the workflow manually via `workflow_dispatch`.
+
+For local manual publishing:
 
 ```bash
 npm login
-npm publish
+npm publish --access public
 ```
 
-`prepublishOnly` runs the build and test suite before publishing, and `files` includes `dist/`, `data/`, `README.md`, and `LICENSE`.
+`prepublishOnly` runs the build and test suite before publishing, and `files` includes `dist/`, `data/`, `metadata/`, `DATA.md`, `README.md`, and `LICENSE`.
