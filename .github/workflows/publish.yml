@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  packages: write
   id-token: write
 
 concurrency:
@@ -56,14 +57,22 @@ jobs:
             echo "Version $VERSION is not yet published on npm."
           fi
 
-      - name: Publish package to npm
+      - name: Publish package to npmjs.org
         if: steps.check_npm.outputs.published == 'false'
         run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
-      - name: Tag release
+      - name: Publish package to GitHub Packages
         if: steps.check_npm.outputs.published == 'false'
+        run: npm publish --registry https://npm.pkg.github.com
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tag and create GitHub Release
+        if: steps.check_npm.outputs.published == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="v${{ steps.check_npm.outputs.version }}"
           if ! git rev-parse "$TAG" >/dev/null 2>&1; then
@@ -71,4 +80,7 @@ jobs:
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git tag "$TAG"
             git push origin "$TAG"
+          fi
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "$TAG" --generate-notes
           fi

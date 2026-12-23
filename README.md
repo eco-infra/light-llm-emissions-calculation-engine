@@ -84,7 +84,7 @@ npm test
 The package is scoped to the `eco-infra` npm org and published publicly via GitHub Actions (`.github/workflows/publish.yml`) on every commit/merge to `main`:
 
 1. Ensure the `NPM_TOKEN` repository secret is configured with publish access to `@eco-infra`.
-2. Bump `version` in `package.json` in your PR. When the PR merges to `main`, CI verifies the build/tests, publishes the new version to npm with provenance, and pushes the `v<version>` git tag automatically (or skips publishing if that version is already on npm).
+2. Bump `version` in `package.json` in your PR. When the PR merges to `main`, CI verifies the build/tests, publishes the new version to `npmjs.org` (with provenance) and GitHub Packages, pushes the `v<version>` git tag, and creates a GitHub Release automatically (or skips publishing if that version is already on npm).
 
 For local manual publishing:
 
