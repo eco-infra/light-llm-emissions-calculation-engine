@@ -1,0 +1,31 @@
+name: Bug Report
+description: Report a bug or unexpected calculation result in the engine
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please provide as much detail as possible so we can reproduce it.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug or unexpected output.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce / Minimal example
+      description: Input passed to `estimateEmissions`, `aggregateEmissions`, or `lookupModel`, plus actual vs. expected output.
+      render: ts
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package & Node.js version
+      placeholder: "e.g. @eco-infra/light-llm-emissions-calculation-engine@0.1.0, Node 20.x"
+    validations:
+      required: true

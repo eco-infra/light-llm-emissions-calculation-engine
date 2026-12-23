@@ -1,6 +1,19 @@
 # @eco-infra/light-llm-emissions-calculation-engine
 
-Lightweight, offline-first TypeScript library for estimating operational carbon emissions of LLM inference from token usage.
+[![CI](https://github.com/eco-infra/light-llm-emissions-calculation-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/eco-infra/light-llm-emissions-calculation-engine/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/@eco-infra/light-llm-emissions-calculation-engine)](https://www.npmjs.com/package/@eco-infra/light-llm-emissions-calculation-engine)
+[![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](./LICENSE)
+
+Lightweight, offline-first, agent-agnostic TypeScript library for estimating operational carbon emissions of LLM inference from token usage.
+
+## Features
+
+- **Offline-first & deterministic:** Zero runtime network requests, external APIs, or databases.
+- **Separated energy & grid layers:** Model energy factors (`Wh / 1,000 tokens`) and regional electricity carbon intensity (`kgCO₂e / kWh`) are stored independently.
+- **Split prefill & decode accounting:** Separate energy factors for input and output tokens.
+- **4-tier model resolution:** `exact` → `alias` / normalised ID → `family` fallback (`small` | `mid` | `frontier`) → `unknown` fallback.
+- **Traceable provenance:** Every factor includes its source, URL, date, license, energy boundary, and confidence level.
+- **Session aggregation:** `aggregateEmissions` deduplicates by `callId`, summarises mixed confidence conservatively, and aggregates uncertainty bounds linearly.
 
 ## Install
 
@@ -8,7 +21,7 @@ Lightweight, offline-first TypeScript library for estimating operational carbon 
 npm install @eco-infra/light-llm-emissions-calculation-engine
 ```
 
-## Usage
+## Quick Start
 
 ```ts
 import {
@@ -20,8 +33,8 @@ const call1 = estimateEmissions({
   model: "openai/gpt-4o-mini",
   inputTokens: 6218,
   outputTokens: 1200,
-  region: "europe-north1", // optional, defaults to "world-average"
-  callId: "call-1",        // optional, used for session deduplication
+  region: "FI",     // optional ISO 3166-1 alpha-2 or registry key (defaults to "world-average")
+  callId: "call-1", // optional, required for session aggregation
 })
 
 console.log(call1.energy.estimatedWh)
@@ -30,19 +43,37 @@ console.log(call1.modelResolution) // { canonicalModelId, family, matchType, con
 
 const session = aggregateEmissions([call1])
 console.log(session.emissions.estimatedKgCO2e)
+console.log(session.deduplication) // { duplicatesSkipped, missingCallIdSkipped, callIdsProcessed }
 ```
 
-### Token & Boundary Contract
+## API Overview
+
+- `estimateEmissions(input, options?)` — Estimates operational Wh, kgCO₂e, and gCO₂e for a single inference call.
+- `aggregateEmissions(estimates)` — Sums tokens, energy, and emissions across calls, deduplicating by `callId` and skipping/warning on missing `callId`s.
+- `lookupModel(modelId, registry?)` — Looks up a canonical model by exact ID, alias, or normalised identifier.
+- `resolveModelProfile(modelId, options?)` — Resolves a model through the full 4-tier lookup & fallback chain.
+- `getCarbonIntensity(region?, registry?)` — Looks up regional `kgCO₂e/kWh` with `world-average` fallback.
+- `calculateEmissions(input)` — `@deprecated` (`@replacedBy estimateEmissions`) low-level helper retained for v0.1.0 migration compatibility.
+
+## Token & Boundary Contract
 
 - **Cached input tokens:** Exclude cached input tokens before passing `inputTokens` to `estimateEmissions`.
 - **Reasoning / thinking tokens:** Merge reasoning/thinking tokens into `outputTokens` before calling `estimateEmissions` (never double-count).
 - **Energy boundaries:** Each factor records its native `energyBoundary` (`accelerator`, `server`, or `facility`). The engine does not auto-apply PUE adjustments.
-- **Migration:** `estimateEmissions` is the recommended V1 API. The v0.1.0 `calculateEmissions` helper is retained as `@deprecated` for migration convenience only and is scheduled for removal in a future major version.
+
+## Documentation & Data
+
+- [DATA.md](./DATA.md) — Auto-generated reference tables for all bundled models, aliases, family medians, and carbon-intensity regions.
+- [metadata/confidence-criteria.md](./metadata/confidence-criteria.md) — Formal definitions for `confidence` and `evidenceType`.
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — Guide for code contributions and adding verified emissions factors.
+- [SECURITY.md](./SECURITY.md) — Vulnerability reporting policy.
+- [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) — Community standards.
 
 ## Development
 
 ```bash
 npm install
+npm run docs:data -- --check
 npm run typecheck
 npm run build
 npm test

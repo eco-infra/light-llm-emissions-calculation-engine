@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Factor Data Registry
+    url: https://github.com/eco-infra/light-llm-emissions-calculation-engine/blob/main/DATA.md
+    about: Browse current model energy and carbon-intensity factors.
+  - name: Contribution Guidelines
+    url: https://github.com/eco-infra/light-llm-emissions-calculation-engine/blob/main/CONTRIBUTING.md
+    about: Read our code, provenance, and licensing standards before contributing.
