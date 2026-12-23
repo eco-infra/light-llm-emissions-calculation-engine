@@ -1,3 +1,9 @@
+export * from "./types.js"
+export * from "./provenance.js"
+export * from "./model-lookup.js"
+export * from "./family-fallback.js"
+export * from "./carbon-intensity.js"
+
 export interface EmissionsInput {
   /** Energy consumed in kilowatt-hours. */
   energyKwh: number
