@@ -1,0 +1,54 @@
+name: Emissions Factor Addition / Update
+description: Propose a new model energy factor or regional carbon-intensity entry for data/*.json
+title: "[Factor]: "
+labels: ["data", "methodology"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every factor in `data/*.json` must be traceable, source-backed, and license-compatible with our **ISC** package (e.g. `MIT`, `Apache-2.0`, `ISC`, `CC0`, `CC-BY-4.0`; **no** `CC BY-NC-SA` or unverified numbers).
+  - type: dropdown
+    id: registry
+    attributes:
+      label: Target registry
+      options:
+        - data/models.json
+        - data/model-families.json
+        - data/carbon-intensity.json
+    validations:
+      required: true
+  - type: input
+    id: identifier
+    attributes:
+      label: Model ID or Region key
+      description: "Canonical model ID (`provider/model-name`) or ISO 3166-1 alpha-2 region code (`GB`, `US`)."
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Proposed factor values & boundary
+      description: "Include `inputWhPer1000Tokens`, `outputWhPer1000Tokens`, and `energyBoundary` (`accelerator | server | facility`), OR `kgCO2ePerKWh` and `methodology` (`location-based | market-based`)."
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Primary source URL
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Source data license
+      placeholder: "e.g. MIT, Apache-2.0, CC-BY-4.0"
+    validations:
+      required: true
+  - type: input
+    id: published_date
+    attributes:
+      label: Publication / reference date
+      placeholder: "YYYY-MM-DD or YYYY"
+    validations:
+      required: true

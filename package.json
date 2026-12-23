@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "Lightweight LLM emissions calculation engine",
   "license": "ISC",
+  "author": "Eco-Infra",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eco-infra/light-llm-emissions-calculation-engine.git"
+  },
+  "homepage": "https://github.com/eco-infra/light-llm-emissions-calculation-engine#readme",
+  "bugs": {
+    "url": "https://github.com/eco-infra/light-llm-emissions-calculation-engine/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
