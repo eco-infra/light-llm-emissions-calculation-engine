@@ -3,6 +3,7 @@ export * from "./provenance.js"
 export * from "./model-lookup.js"
 export * from "./family-fallback.js"
 export * from "./carbon-intensity.js"
+export * from "./calculator.js"
 
 export interface EmissionsInput {
   /** Energy consumed in kilowatt-hours. */
@@ -17,8 +18,8 @@ export interface EmissionsResult {
 }
 
 /**
- * Placeholder calculation using a simple energy x grid-intensity factor.
- * Replace with the real AI emissions model once factors are defined.
+ * @deprecated Use `estimateEmissions` for token-based LLM inference estimation.
+ * Low-level energy x grid-intensity helper retained for v0.1.0 compatibility.
  */
 export function calculateEmissions(input: EmissionsInput): EmissionsResult {
   return {
