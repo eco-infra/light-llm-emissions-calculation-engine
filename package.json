@@ -15,6 +15,7 @@
   "files": [
     "dist",
     "data",
+    "DATA.md",
     "README.md",
     "LICENSE"
   ],
@@ -29,6 +30,7 @@
     "build": "npm run clean && tsc",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
+    "docs:data": "tsx scripts/generate-data-docs.ts",
     "prepublishOnly": "npm run build && npm test"
   },
   "keywords": [
