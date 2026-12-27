@@ -46,6 +46,46 @@ console.log(session.emissions.estimatedKgCO2e)
 console.log(session.deduplication) // { duplicatesSkipped, missingCallIdSkipped, callIdsProcessed }
 ```
 
+### Expected Output Structure (`estimateEmissions`)
+
+```json
+{
+  "model": "openai/gpt-4o-mini",
+  "callId": "call-1",
+  "tokens": { "input": 6218, "output": 1200, "total": 7418 },
+  "energy": { "estimatedWh": 0.145416 },
+  "emissions": {
+    "estimatedKgCO2e": 0.0000109062,
+    "estimatedGramsCO2e": 0.0109062
+  },
+  "carbonIntensity": {
+    "region": "FI",
+    "kgCO2ePerKWh": 0.075,
+    "methodology": "location-based",
+    "source": "Ember / EEA (Finland)",
+    "fallbackUsed": false
+  },
+  "modelResolution": {
+    "canonicalModelId": "openai/gpt-4o-mini",
+    "family": "small",
+    "matchType": "exact",
+    "confidence": "medium",
+    "energyBoundary": "facility"
+  },
+  "methodology": {
+    "type": "estimated-token-energy",
+    "boundary": "operational-inference"
+  },
+  "provenance": {
+    "factorSource": "Green Software Foundation — SCI for AI (calibrated from EcoLogits 0.10)",
+    "factorSourceUrl": "https://github.com/Green-Software-Foundation/reference-implementations/blob/main/specifications/sci-for-ai/gsf/llm-inference/src/sci_for_ai/energy.py",
+    "factorVersion": "gsf-sci-for-ai-2026-04",
+    "registryVersion": "0.1.0",
+    "uncertaintyStatus": "no_uncertainty_provided"
+  }
+}
+```
+
 ## API Overview
 
 - `estimateEmissions(input, options?)` — Estimates operational Wh, kgCO₂e, and gCO₂e for a single inference call.
@@ -61,8 +101,29 @@ console.log(session.deduplication) // { duplicatesSkipped, missingCallIdSkipped,
 - **Reasoning / thinking tokens:** Merge reasoning/thinking tokens into `outputTokens` before calling `estimateEmissions` (never double-count).
 - **Energy boundaries:** Each factor records its native `energyBoundary` (`accelerator`, `server`, or `facility`). The engine does not auto-apply PUE adjustments.
 
+## Methodology Summary
+
+The engine separates operational inference estimation into two deterministic, offline layers: per-1,000-token prefill/decode energy factors (`Wh`) and location-based regional grid carbon intensity (`kgCO₂e / kWh`). Factors are stored at their native `energyBoundary` (`accelerator`, `server`, or `facility`) without fabricated PUE multipliers, and every result surfaces `matchType`, `confidence`, and full source provenance. See [METHODOLOGY.md](./METHODOLOGY.md) for the complete V1 specification, token handling rules, and aggregation semantics.
+
+## Factor Registry & Versioning
+
+Bundled datasets live in `data/` with zero runtime network dependencies:
+
+- `data/models.json` — Canonical model energy factors (`inputWhPer1000Tokens`, `outputWhPer1000Tokens`, optional `uncertainty`, `energyBoundary`, `confidence`, `evidenceType`, `source`) and curated `aliases`.
+- `data/model-families.json` — Derived median fallback factors for `small`, `mid`, `frontier`, and `unknown` families with `sampleSize`, `membership`, and `derivationDate`.
+- `data/carbon-intensity.json` — Regional `location-based` grid intensities (`kgCO2ePerKWh`) keyed by `world-average`, ISO 3166-1 alpha-2 country codes, and registry region keys.
+
+### Adding New Model Factors
+
+All factor additions must cite a primary publication or benchmark, use an ISC-compatible license (`MIT`, `Apache-2.0`, `ISC`, `CC0`, `CC-BY-4.0`; non-commercial datasets like `CC BY-NC-SA` are excluded), and include complete `source` metadata (`name`, `url`, `publishedDate`, `accessedDate`, `factorVersion`, `license`) plus `energyBoundary`, `evidenceType`, and `confidence`. After editing `data/*.json`, run `npm run docs:data` to regenerate `DATA.md` and `npm test` to run schema and provenance validation. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full checklist.
+
+### Dataset Versioning Policy
+
+Each `data/*.json` file carries a semantic `version` field (surfaced in results as `provenance.registryVersion`) alongside per-entry `source.factorVersion` strings. Factor updates that revise existing numbers or schemas bump the registry `version` and package version, while `npm run docs:data -- --check` enforces that `DATA.md` stays in sync with `data/*.json`.
+
 ## Documentation & Data
 
+- [METHODOLOGY.md](./METHODOLOGY.md) — Single source of truth for V1 calculation methodology, boundaries, confidence criteria, and traceability.
 - [DATA.md](./DATA.md) — Auto-generated reference tables for all bundled models, aliases, family medians, and carbon-intensity regions.
 - [metadata/confidence-criteria.md](./metadata/confidence-criteria.md) — Formal definitions for `confidence` and `evidenceType`.
 - [CONTRIBUTING.md](./CONTRIBUTING.md) — Guide for code contributions and adding verified emissions factors.
@@ -93,4 +154,4 @@ npm login
 npm publish --access public
 ```
 
-`prepublishOnly` runs the build and test suite before publishing, and `files` includes `dist/`, `data/`, `metadata/`, `DATA.md`, `README.md`, and `LICENSE`.
+`prepublishOnly` runs the build and test suite before publishing, and `files` includes `dist/`, `data/`, `metadata/`, `DATA.md`, `METHODOLOGY.md`, `README.md`, and `LICENSE`.
