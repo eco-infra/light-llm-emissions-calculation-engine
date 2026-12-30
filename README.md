@@ -4,7 +4,9 @@
 [![npm version](https://img.shields.io/npm/v/@eco-infra/light-llm-emissions-calculation-engine)](https://www.npmjs.com/package/@eco-infra/light-llm-emissions-calculation-engine)
 [![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](./LICENSE)
 
-Lightweight, offline-first, agent-agnostic TypeScript library for estimating operational carbon emissions of LLM inference from token usage.
+Lightweight, offline-first, agent-agnostic TypeScript library for LLM emissions tracking, estimating operational carbon footprint (`CO2e`) and energy consumption (`Wh`) of LLM inference from token usage.
+
+See [LLM Emissions Tracking](https://eco-infra.com/llm-emissions-tracking), [AI Agent Emissions Tracking](https://eco-infra.com/ai-agent-emissions-tracking), and [EcoInfra Resources](https://eco-infra.com/resources) for methodology guides and ecosystem integrations.
 
 ## Features
 
@@ -86,6 +88,13 @@ console.log(session.deduplication) // { duplicatesSkipped, missingCallIdSkipped,
 }
 ```
 
+## Practical Use Cases
+
+- **Measure LLM API call carbon footprint:** Estimate operational `Wh` and `gCO2e` / `kgCO2e` for LLM inference calls in Node.js and TypeScript backends without external API dependencies.
+- **Power AI agent emissions trackers:** Serve as the deterministic calculation core for CLI and TUI plugins such as [`agent-llm-emissions-tracker`](https://github.com/eco-infra/agent-llm-emissions-tracker).
+- **Compare regional grid carbon intensity:** Evaluate location-based emissions across regions using ISO 3166-1 alpha-2 country codes (such as `FI`, `US`, `DE`, or `world-average`).
+- **Aggregate multi-step sessions:** Deduplicate multi-turn agent workflows and RAG pipelines by `callId` with conservative confidence and uncertainty aggregation.
+
 ## API Overview
 
 - `estimateEmissions(input, options?)` — Estimates operational Wh, kgCO₂e, and gCO₂e for a single inference call.
@@ -129,6 +138,9 @@ Each `data/*.json` file carries a semantic `version` field (surfaced in results 
 - [CONTRIBUTING.md](./CONTRIBUTING.md) — Guide for code contributions and adding verified emissions factors.
 - [SECURITY.md](./SECURITY.md) — Vulnerability reporting policy.
 - [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) — Community standards.
+- [LLM Emissions Tracking](https://eco-infra.com/llm-emissions-tracking) — EcoInfra's guide to LLM carbon footprint and energy estimation.
+- [AI Agent Emissions Tracking](https://eco-infra.com/ai-agent-emissions-tracking) — Tracking emissions from AI coding agents.
+- [EcoInfra Resources](https://eco-infra.com/resources) — Practical articles on measuring LLM and AI agent energy consumption.
 
 ## Development
 
